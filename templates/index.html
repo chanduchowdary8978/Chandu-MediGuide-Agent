@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Chandu MediGuide Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a class="brand" href="/">
+                <span class="brand-mark">✚</span>
+                <span>Chandu MediGuide Agent</span>
+            </a>
+            <button class="icon-button" id="newChat" title="New chat">＋</button>
+        </div>
+
+        <button class="new-chat-button" id="newChatButton">
+            <span>＋</span> New chat
+        </button>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <div>
+                <strong>Medical assistant</strong>
+                <p>Your AI companion for understanding health information.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-disclaimer">
+                Medical education only. Not a substitute for professional care.
+            </div>
+            <div class="connection">
+                <span class="connection-dot" id="statusDot"></span>
+                <span id="status">Connecting...</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-panel">
+
+        <header class="topbar">
+            <button class="icon-button mobile-menu" id="mobileMenu">☰</button>
+
+            <div class="mobile-brand">
+                <span class="brand-mark">✚</span>
+                Chandu MediGuide Agent
+            </div>
+
+            <div class="model-label">
+                <span class="model-dot"></span>
+                Medical assistant
+                <span class="chevron">⌄</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="secure-indicator">●</span>
+                Educational guidance
+            </div>
+        </header>
+
+        <section class="chat-area">
+            <div class="messages" id="messages" aria-live="polite">
+
+                <div class="welcome" id="welcome">
+
+                    <div class="welcome-heading">
+                        <div class="welcome-icon">✚</div>
+
+                        <div class="welcome-eyebrow">
+                            YOUR PERSONAL MEDICAL AI ASSISTANT
+                        </div>
+
+                        <h1>
+                            Understand your health.
+                            <span>Make informed decisions.</span>
+                        </h1>
+
+                        <p>
+                            Ask medical questions, explore health concepts,
+                            understand symptoms, or share an image for analysis.
+                        </p>
+                    </div>
+
+                    <div class="welcome-section-title">
+                        <span>What would you like to explore?</span>
+                        <span class="section-caption">QUICK START</span>
+                    </div>
+
+                    <div class="action-grid">
+
+                        <button class="action-card" data-prompt="Explain common causes of headaches, their symptoms, and when medical attention is necessary.">
+                            <span class="action-icon purple">✧</span>
+                            <span class="action-title">Understand symptoms</span>
+                            <span class="action-description">
+                                Explore possible causes and warning signs.
+                            </span>
+                            <span class="action-arrow">↗</span>
+                        </button>
+
+                        <button class="action-card" data-prompt="Explain how blood pressure is measured, what systolic and diastolic pressure mean, and how readings are interpreted.">
+                            <span class="action-icon blue">⌁</span>
+                            <span class="action-title">Understand reports</span>
+                            <span class="action-description">
+                                Learn about health measurements and reports.
+                            </span>
+                            <span class="action-arrow">↗</span>
+                        </button>
+
+                        <button class="action-card" data-prompt="Explain the important information I should prepare before visiting a doctor.">
+                            <span class="action-icon green">＋</span>
+                            <span class="action-title">Doctor preparation</span>
+                            <span class="action-description">
+                                Prepare questions for your consultation.
+                            </span>
+                            <span class="action-arrow">↗</span>
+                        </button>
+
+                        <button class="action-card" data-prompt="Explain how medical image analysis works and what its limitations are.">
+                            <span class="action-icon orange">▧</span>
+                            <span class="action-title">Medical image help</span>
+                            <span class="action-description">
+                                Share an image for visual information.
+                            </span>
+                            <span class="action-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+                    <div class="welcome-tip">
+                        <span class="tip-icon">✦</span>
+                        <div>
+                            <strong>Tip</strong>
+                            <span>
+                                You can attach an image, take a camera photo,
+                                or speak your question.
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="composer-area">
+
+            <div id="preview" class="attachment-preview" hidden>
+                <div class="preview-image-wrap">
+                    <img id="thumbnail" alt="Selected image preview">
+                </div>
+
+                <div class="attachment-info">
+                    <strong id="attachmentName">Image attached</strong>
+                    <span id="attachmentSize">Ready to send</span>
+                </div>
+
+                <button id="remove" class="remove-attachment"
+                        type="button" title="Remove image">×</button>
+            </div>
+
+            <form id="chatForm" class="composer">
+
+                <textarea
+                    id="message"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="Message Chandu MediGuide Agent..."
+                    aria-label="Message"
+                ></textarea>
+
+                <div class="composer-toolbar">
+
+                    <div class="toolbar-left">
+
+                        <label class="tool-button" for="image" title="Attach image">
+                            <span>＋</span> Attach
+                        </label>
+
+                        <input
+                            id="image"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        >
+
+                        <button class="tool-button" id="camera" type="button">
+                            <span>▣</span> Camera
+                        </button>
+
+                        <button class="tool-button" id="mic" type="button">
+                            <span>♩</span> Voice
+                        </button>
+
+                        <button class="tool-button" id="listen" type="button">
+                            <span>◖</span> Read aloud
+                        </button>
+
+                    </div>
+
+                    <button class="send-button" id="send" type="submit"
+                            aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+            </form>
+
+            <p class="disclaimer">
+                Chandu MediGuide Agent can make mistakes.
+                It does not replace a qualified healthcare professional.
+            </p>
+
+        </footer>
+    </main>
+</div>
+
+<div class="camera-modal" id="cameraContainer" hidden>
+    <div class="camera-card">
+
+        <div class="camera-heading">
+            <div>
+                <strong>Capture medical image</strong>
+                <p>Position the image clearly inside the camera frame.</p>
+            </div>
+
+            <button id="closeCamera" class="icon-button" type="button">×</button>
+        </div>
+
+        <video id="video" autoplay playsinline></video>
+
+        <div class="camera-actions">
+            <button id="snap" class="primary-button" type="button">
+                Capture photo
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<canvas id="canvas" hidden></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
