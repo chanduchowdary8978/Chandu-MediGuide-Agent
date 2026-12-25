@@ -547,3 +547,13 @@ No license file is currently included in this repository. Unless a license is ad
 ---
 
 **Chandu MediGuide Agent** — medical education, document-grounded retrieval, web-assisted answers, and multimodal interaction in one AI assistant.
+
+---
+
+## Safety, deployment scope, and limitations
+
+This application is an educational engineering prototype. It is not a medical device, diagnostic system, or substitute for a clinician. Retrieval, web search, model output, and image descriptions can be incomplete or incorrect. Users must not make treatment, medication, or emergency decisions solely from its responses; urgent symptoms require appropriate local medical care.
+
+The image path is intended to describe visible content, not infer a diagnosis. A retrieved PDF passage is not automatically authoritative or applicable to an individual. Web results may be stale, and model-generated citations or summaries should be checked against the underlying source.
+
+The current architecture uses a single FastAPI application and SQLite-backed LangGraph conversation checkpoints. It does not claim high availability, durable distributed job processing, clinical validation, regulatory compliance, or production-grade identity isolation. Validate authentication, authorization, retention, consent, logging, and provider data-handling requirements before any deployment beyond local experimentation.
