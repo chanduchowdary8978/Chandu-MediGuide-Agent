@@ -70,6 +70,16 @@ flowchart TD
     W --> U
     U -->|Read aloud request| X[OpenAI text-to-speech]
     X --> U
+    classDef ui fill:#e8f1ff,stroke:#356ac3,color:#142b4d,stroke-width:1.5px
+    classDef api fill:#f1eaff,stroke:#7952b3,color:#30204b
+    classDef retrieval fill:#e6f5ed,stroke:#27835a,color:#153d2b
+    classDef decision fill:#fff2d9,stroke:#b7791f,color:#4a3210
+    classDef model fill:#dff3f2,stroke:#278b86,color:#153d3a
+    class U ui
+    class F api
+    class R,E,P,T,S retrieval
+    class D decision
+    class V,G,A,N,O,W,X model
 ```
 
 ### Data responsibilities
